@@ -4,8 +4,12 @@ from fastapi.concurrency import run_in_threadpool
 import asyncio
 from pydantic import BaseModel
 from .chat_manager import ChatManager
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+import os
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 chat_manager = ChatManager()
 
@@ -17,18 +21,21 @@ class Message(BaseModel):
     role: str
     content: str
     
-    
+@app.get('/')    
+def home():
+    return FileResponse(os.path.join('static', 'index.html'))
+
 @app.get('/chat/{chat_id}')
 def get_messages(chat_id: int):
     messages = chat_manager.get_chat_messages(chat_id)
     return messages
 
-@app.get('/chat')
+@app.get('/all_chats')
 def get_all_chats():
     all_chats = chat_manager.get_all_chat_names_and_ids()
     return all_chats
 
-@app.post('/chat')
+@app.post('/new_chat')
 def add_new_chat(chat: Chat):
     chat_manager.add_new_chat(chat.name)
     return {'sucess': f'added chat ({chat.name})'}
@@ -50,8 +57,7 @@ async def send_message(chat_id: int, request: Request):
     except Exception as e:
         return {'error': f'exception raised ({e})'}
     
-
-@app.delete('/chat')
+@app.delete('/delete_chat')
 def delete_chat(chat_id: int):
     try:
         chat_manager.delete_chat(chat_id)

@@ -80,7 +80,14 @@ class ChatManager():
             c.execute('DELETE FROM chats WHERE id=?', (chat_id,))
         logger.info(f'Deleted chat with id: {chat_id}')
 
+    def change_chat_name(self, chat_id: int, new_name: str) -> None:
+        with self.db.get_connection() as conn:
+            c = conn.cursor()
+            c.execute('UPDATE chats SET name=? WHERE id=?', (new_name, chat_id))
+            logger.info(f'Update chat name to {new_name}')
+    
 if __name__ == '__main__':
     test = ChatManager()
-    test.add_new_chat('test')
-    test.add_new_message(1,'user','Hello world!')
+    for i in range(5,36):
+        test.delete_chat(i)
+    #test.add_new_message(1,'user','Hello world!')
