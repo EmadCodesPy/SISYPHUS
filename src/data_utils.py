@@ -27,3 +27,13 @@ class DataUtils:
         text = re.sub(r'[.]+', '.', text)    
         
         return text.strip()
+    
+    @staticmethod
+    def normalize_text(text: str) -> str:
+        """This function takes text and returns it after normalizing things like capital letters and grammar
+        Args:
+            text (str): The text that you want to normalize
+        Returns:
+            text (str): The text after its been normalized
+        """
+        pass
