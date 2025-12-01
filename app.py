@@ -50,3 +50,4 @@ with st.container(border=True):
 with st.sidebar:
     st.title('Settings')
     st.divider()
+    st.markdown('Work in progress')
